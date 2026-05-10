@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtCop - Single Image Comparison</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body style="background-color: #342615;">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <div class="banner">
+        <div class="navbar">
+            <div class="logo-container">
+                <img src="/static/logo.png" class="logo" alt="Logo">
+            </div>
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="output.html">OUTPUT</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="content">
+        <h2>Single Image Comparison Results</h2>
+        <div id="similarImages">
+            <h3>Similar Images from Dataset</h3>
+            <div id="similarImagesList"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var timestamp = new Date().getTime(); // Get current timestamp
+
+            // Display similar images from the dataset
+            var similarImagesList = document.getElementById('similarImagesList');
+            var similarities = JSON.parse(localStorage.getItem('similarities'));
+            if (similarities && similarities.length > 0) {
+                similarities.forEach(function(similarity) {
+                    var similarImage = document.createElement('img');
+                    var similarImagePath = similarity[0] + '?t=' + timestamp; // Correct path to the similar image from the dataset
+                    similarImage.src = similarImagePath;
+                    similarImage.alt = 'Similar Image';
+                    similarImage.style.maxWidth = '300px';
+                    similarImagesList.appendChild(similarImage);
+
+                    // Display similarity score for each similar image
+                    var similarityScore = document.createElement('p');
+                    similarityScore.textContent = 'Similarity Score: ' + similarity[1];
+                    similarImagesList.appendChild(similarityScore);
+                });
+            } else {
+                similarImagesList.innerHTML = '<p>No similar images found in the dataset.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

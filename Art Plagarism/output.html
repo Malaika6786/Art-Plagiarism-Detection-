@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArtCop - Output</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body style="background-color: #342615">
+    <div class="banner">
+      <div class="navbar">
+        <div class="logo-container">
+          <img src="logo.png" class="logo" alt="Logo" />
+        </div>
+        <ul>
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="output.html">OUTPUT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="content">
+      <h2>Image Comparison Results</h2>
+      <div id="comparisonResults"></div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var timestamp = new Date().getTime(); // Get current timestamp
+
+        var vggScore = localStorage.getItem("vgg_score");
+        // var commonColors = localStorage.getItem("common_colors");
+        var uploadedImage1 = localStorage.getItem("uploaded_image1");
+        var uploadedImage2 = localStorage.getItem("uploaded_image2");
+
+        if (vggScore && uploadedImage1 && uploadedImage2) {
+          var comparisonResults = document.getElementById("comparisonResults");
+          var img1 = document.createElement("img");
+          img1.src = uploadedImage1 + "?t=" + timestamp;
+          img1.alt = "Uploaded Image 1";
+          img1.style.maxWidth = "300px";
+          comparisonResults.appendChild(img1);
+
+          var img2 = document.createElement("img");
+          img2.src = uploadedImage2 + "?t=" + timestamp;
+          img2.alt = "Uploaded Image 2";
+          img2.style.maxWidth = "300px";
+          comparisonResults.appendChild(img2);
+
+          var score = document.createElement("p");
+          score.textContent = "Similarity Score: " + vggScore;
+          comparisonResults.appendChild(score);
+          var colors = document.createElement("div");
+          var colorsTitle = document.createElement("p");
+
+          // colorsTitle.textContent = "Common Colors:";
+          // comparisonResults.appendChild(colorsTitle);
+
+          // var colorsImg = document.createElement("img");
+          // colorsImg.src = commonColors + "?t=" + timestamp;
+          // colorsImg.alt = "Common Colors";
+          // colorsImg.style.maxWidth = "300px";
+          // comparisonResults.appendChild(colorsImg);
+        }
+      });
+    </script>
+  </body>
+</html>
